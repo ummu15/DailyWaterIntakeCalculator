@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daily Water Intake Calculator</string>
+    <string name="toolbar_title">Water Intake Calculator</string>
+    <string name="splash_desc">Calculate your recommended daily water intake based on your body weight and activity level.</string>
+    <string name="get_started">Get Started</string>
+    <string name="personal_info">Personal Information</string>
+    <string name="personal_hint">Please enter your details to continue.</string>
+    <string name="name">Name</string>
+    <string name="age">Age (years)</string>
+    <string name="start">START</string>
+    <string name="enter_details">Enter Calculation Details</string>
+    <string name="enter_details_hint">Provide your weight and activity level.</string>
+    <string name="weight">Weight (kg)</string>
+    <string name="activity_level">Activity Level</string>
+    <string name="low">Low</string>
+    <string name="moderate">Moderate</string>
+    <string name="high">High</string>
+    <string name="low_full"><b>Low</b>\n<small>Light activity (e.g., study, office work)</small></string>
+    <string name="moderate_full"><b>Moderate</b>\n<small>Regular activity (e.g., walking, cycling)</small></string>
+    <string name="high_full"><b>High</b>\n<small>Intense activity (e.g., sports, training)</small></string>
+    <string name="calculate">CALCULATE</string>
+    <string name="logout">LOGOUT</string>
+    <string name="back">BACK</string>
+    <string name="your_intake">Your Daily Water Intake</string>
+    <string name="recommended">Recommended Water Intake</string>
+    <string name="hydration_rec">Hydration Recommendation</string>
+    <string name="label_name">Name</string>
+    <string name="label_age">Age</string>
+    <string name="label_weight">Weight</string>
+    <string name="label_activity">Activity</string>
+    <string name="rec_drink">Drink about %1$.1f litres of water daily.</string>
+    <string name="rec_spread">Spread your intake throughout the day.</string>
+    <string name="rec_hot">Increase intake during hot weather or heavy physical activity.</string>
+    <string name="result_age">%1$d years</string>
+    <string name="result_weight">%1$s kg</string>
+    <string name="result_ml">%1$,.0f ml</string>
+    <string name="result_litres">(≈ %1$.2f litres) per day</string>
+</resources>
