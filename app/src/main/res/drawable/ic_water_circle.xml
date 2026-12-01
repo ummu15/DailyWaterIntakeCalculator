@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Circle partly filled with water, used behind the result number -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp" android:height="180dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <group>
+        <clip-path android:pathData="M50,50m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
+        <path android:fillColor="#FFFFFF" android:pathData="M0,0h100v100h-100z" />
+        <path android:fillColor="#E8F6FB"
+            android:pathData="M0,36C15,30 30,42 50,36S85,30 100,36L100,100L0,100Z" />
+        <path android:fillColor="#BFE6F3"
+            android:pathData="M0,42C18,36 32,48 52,42S84,36 100,42L100,100L0,100Z" />
+    </group>
+    <path android:strokeColor="#CFE9F3" android:strokeWidth="1.5" android:fillColor="#00000000"
+        android:pathData="M50,50m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
+</vector>

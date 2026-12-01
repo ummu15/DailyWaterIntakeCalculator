@@ -1,39 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Daily Water Intake Calculator</string>
-    <string name="toolbar_title">Water Intake Calculator</string>
-    <string name="splash_desc">Calculate your recommended daily water intake based on your body weight and activity level.</string>
-    <string name="get_started">Get Started</string>
-    <string name="personal_info">Personal Information</string>
-    <string name="personal_hint">Please enter your details to continue.</string>
-    <string name="name">Name</string>
-    <string name="age">Age (years)</string>
-    <string name="start">START</string>
-    <string name="enter_details">Enter Calculation Details</string>
-    <string name="enter_details_hint">Provide your weight and activity level.</string>
-    <string name="weight">Weight (kg)</string>
-    <string name="activity_level">Activity Level</string>
+
+    <!-- Splash -->
+    <string name="splash_brand">Daily Water Intake</string>
+    <string name="splash_fact" formatted="false">60% of you is water</string>
+    <string name="splash_title">How much water\ndo you really need?</string>
+    <string name="splash_desc">Answer two quick questions and get a daily goal made for you.</string>
+    <string name="get_started">Get started</string>
+
+    <!-- Personal information -->
+    <string name="step_1">Step 1 of 2</string>
+    <string name="personal_title">Hi there.\nWhat should we call you?</string>
+    <string name="your_name">Your name</string>
+    <string name="your_age">Your age</string>
+    <string name="hint_name">Aisyah</string>
+    <string name="hint_age">21</string>
+    <string name="unit_years">years</string>
+    <string name="start">Start</string>
+
+    <!-- Input and calculate -->
+    <string name="step_2">Step 2 of 2</string>
+    <string name="input_title">Nice, %1$s.\nA little more about you.</string>
+    <string name="weight">Weight</string>
+    <string name="hint_weight">68</string>
+    <string name="unit_kg">kg</string>
+    <string name="how_active">How active are you?</string>
     <string name="low">Low</string>
     <string name="moderate">Moderate</string>
     <string name="high">High</string>
-    <string name="low_full"><b>Low</b>\n<small>Light activity (e.g., study, office work)</small></string>
-    <string name="moderate_full"><b>Moderate</b>\n<small>Regular activity (e.g., walking, cycling)</small></string>
-    <string name="high_full"><b>High</b>\n<small>Intense activity (e.g., sports, training)</small></string>
-    <string name="calculate">CALCULATE</string>
-    <string name="logout">LOGOUT</string>
-    <string name="back">BACK</string>
-    <string name="your_intake">Your Daily Water Intake</string>
-    <string name="recommended">Recommended Water Intake</string>
-    <string name="hydration_rec">Hydration Recommendation</string>
+    <string name="calculate">Calculate</string>
+    <string name="logout">Logout</string>
+    <string name="back">Back</string>
+
+    <!-- Result -->
+    <string name="your_result">Your result</string>
     <string name="label_name">Name</string>
     <string name="label_age">Age</string>
     <string name="label_weight">Weight</string>
     <string name="label_activity">Activity</string>
-    <string name="rec_drink">Drink about %1$.1f litres of water daily.</string>
-    <string name="rec_spread">Spread your intake throughout the day.</string>
-    <string name="rec_hot">Increase intake during hot weather or heavy physical activity.</string>
+    <string name="result_litres">%1$.2f L</string>
+    <string name="result_ml">%1$,.0f ml a day</string>
+    <string name="result_glasses">That\'s about %1$d glasses of water (250 ml each)</string>
     <string name="result_age">%1$d years</string>
     <string name="result_weight">%1$s kg</string>
-    <string name="result_ml">%1$,.0f ml</string>
-    <string name="result_litres">(≈ %1$.2f litres) per day</string>
+    <string name="hydration_rec">Hydration recommendation</string>
+    <string name="rec_drink">Drink about %1$.2f litres today, spread across the day.</string>
+    <string name="tip_low">Low activity: drink a glass of water every 1 to 2 hours, even when you\'re not thirsty.</string>
+    <string name="tip_moderate">Moderate activity: keep a water bottle with you and sip every hour.</string>
+    <string name="tip_high">High activity: drink extra water before, during, and after exercise.</string>
+    <string name="formula_note">Formula: weight (kg) × 35 = ml per day</string>
+
+    <!-- Toast messages -->
+    <string name="err_name">Enter your name</string>
+    <string name="err_age_empty">Enter your age</string>
+    <string name="err_age_invalid">Age must be a number above 0</string>
+    <string name="err_weight_empty">Enter your weight</string>
+    <string name="err_weight_invalid">Weight must be a number above 0</string>
+    <string name="err_activity">Choose your activity level</string>
 </resources>

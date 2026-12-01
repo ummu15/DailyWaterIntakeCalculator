@@ -2,49 +2,74 @@ package com.example.dailywaterintakecalculator;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 
+/** Screen 2: Personal information (Name and Age) with Toast validation. */
 public class PersonalInfoActivity extends AppCompatActivity {
+
+    private TextInputEditText etName;
+    private TextInputEditText etAge;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_personal_info);
 
-        TextInputEditText etName = findViewById(R.id.etName);
-        TextInputEditText etAge = findViewById(R.id.etAge);
+        etName = findViewById(R.id.etName);
+        etAge = findViewById(R.id.etAge);
         MaterialButton btnStart = findViewById(R.id.btnStart);
 
-        btnStart.setOnClickListener(v -> {
-            String name = etName.getText().toString().trim();
-            String ageStr = etAge.getText().toString().trim();
+        btnStart.setOnClickListener(v -> goNext());
 
-            if (name.isEmpty()) {
-                Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
-                return;
+        // Pressing "Done" on the keyboard works the same as tapping START
+        etAge.setOnEditorActionListener((view, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                goNext();
+                return true;
             }
-            if (ageStr.isEmpty()) {
-                Toast.makeText(this, "Please enter your age", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            int age;
-            try {
-                age = Integer.parseInt(ageStr);
-            } catch (NumberFormatException e) {
-                Toast.makeText(this, "Age must be a valid number", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            if (age <= 0) {
-                Toast.makeText(this, "Age must be greater than 0", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            Intent intent = new Intent(this, InputActivity.class);
-            intent.putExtra("NAME", name);
-            intent.putExtra("AGE", age);
-            startActivity(intent);
+            return false;
         });
+    }
+
+    private void goNext() {
+        String name = etName.getText() == null ? "" : etName.getText().toString().trim();
+        String ageStr = etAge.getText() == null ? "" : etAge.getText().toString().trim();
+
+        if (name.isEmpty()) {
+            showToast(R.string.err_name);
+            etName.requestFocus();
+            return;
+        }
+        if (ageStr.isEmpty()) {
+            showToast(R.string.err_age_empty);
+            etAge.requestFocus();
+            return;
+        }
+        int age;
+        try {
+            age = Integer.parseInt(ageStr);
+        } catch (NumberFormatException e) {
+            showToast(R.string.err_age_invalid);
+            return;
+        }
+        if (age <= 0) {
+            showToast(R.string.err_age_invalid);
+            etAge.requestFocus();
+            return;
+        }
+
+        // Pass Name and Age to the next screen using Intent
+        Intent intent = new Intent(this, InputActivity.class);
+        intent.putExtra("NAME", name);
+        intent.putExtra("AGE", age);
+        startActivity(intent);
+    }
+
+    private void showToast(int messageRes) {
+        Toast.makeText(this, messageRes, Toast.LENGTH_SHORT).show();
     }
 }

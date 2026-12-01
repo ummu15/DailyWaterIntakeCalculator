@@ -1,141 +1,126 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Screen 3: Weight + activity level, CALCULATE and LOGOUT -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:fitsSystemWindows="true"
-    android:background="@color/primary">
+    android:background="@color/bg_light"
+    android:paddingStart="28dp" android:paddingEnd="28dp"
+    android:paddingTop="12dp" android:paddingBottom="20dp">
 
+    <!-- Top bar: back arrow + step label -->
     <FrameLayout
-        android:layout_width="match_parent" android:layout_height="56dp">
+        android:layout_width="match_parent" android:layout_height="48dp">
         <ImageView
             android:id="@+id/btnBackArrow"
             android:layout_width="48dp" android:layout_height="48dp"
-            android:layout_gravity="center_vertical|start" android:layout_marginStart="4dp"
-            android:padding="12dp" android:src="@drawable/ic_arrow_back"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="-12dp" android:padding="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_arrow_back_dark"
             android:contentDescription="@string/back" />
-        <TextView
-            android:layout_width="match_parent" android:layout_height="match_parent"
-            android:gravity="center" android:text="@string/toolbar_title"
-            android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
+        <TextView style="@style/Text.Caption"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:text="@string/step_2" />
     </FrameLayout>
+
+    <!-- Progress bar: 2 of 2 -->
+    <View
+        android:layout_width="match_parent" android:layout_height="5dp"
+        android:layout_marginTop="4dp" android:background="@drawable/bg_track_fill" />
 
     <ScrollView
         android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" android:fillViewport="true"
-        android:background="@color/bg_light">
-
+        android:layout_weight="1" android:fillViewport="true">
         <LinearLayout
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:padding="24dp">
-
-            <ImageView
-                android:layout_width="64dp" android:layout_height="64dp"
-                android:layout_gravity="center_horizontal" android:layout_marginTop="8dp"
-                android:background="@drawable/bg_circle" android:padding="14dp"
-                android:src="@drawable/ic_drop_outline" android:contentDescription="@null" />
+            android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tvGreeting"
+                style="@style/Text.Title"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" android:text="@string/enter_details"
-                android:textAlignment="center" android:textSize="22sp"
-                android:textStyle="bold" android:textColor="@color/navy" />
+                android:layout_marginTop="32dp" />
 
-            <TextView
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="4dp" android:text="@string/enter_details_hint"
-                android:textAlignment="center" android:textSize="14sp"
-                android:textColor="@color/text_muted" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="24dp" android:hint="@string/weight"
-                app:boxBackgroundColor="#FFFFFF"
-                app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp"
-                app:startIconDrawable="@drawable/ic_scale">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etWeight"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:inputType="numberDecimal" />
-            </com.google.android.material.textfield.TextInputLayout>
-
+            <TextView style="@style/Text.Caption"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="36dp" android:text="@string/weight" />
             <LinearLayout
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="20dp" android:gravity="center_vertical"
-                android:orientation="horizontal">
-                <ImageView
-                    android:layout_width="22dp" android:layout_height="22dp"
-                    android:src="@drawable/ic_run" android:contentDescription="@null" />
-                <TextView
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etWeight"
+                    style="@style/Field.Underline"
+                    android:layout_width="0dp" android:layout_weight="1"
+                    android:hint="@string/hint_weight"
+                    android:inputType="numberDecimal" android:maxLength="6"
+                    android:imeOptions="actionDone" />
+                <TextView style="@style/Text.Caption"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp" android:text="@string/activity_level"
-                    android:textSize="16sp" android:textStyle="bold"
-                    android:textColor="@color/navy" />
+                    android:layout_marginStart="8dp" android:text="@string/unit_kg"
+                    android:textSize="15sp" />
             </LinearLayout>
 
+            <TextView style="@style/Text.Caption"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="32dp" android:text="@string/how_active" />
+
+            <!-- Activity level as three tappable chips -->
             <RadioGroup
                 android:id="@+id/rgActivity"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="12dp" android:orientation="horizontal">
 
-                <RadioButton android:id="@+id/rbLow"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/bg_option_selector"
-                    android:button="@null"
-                    android:drawableStart="@drawable/ic_run"
-                    android:drawableEnd="@drawable/radio_selector"
-                    android:drawablePadding="14dp"
-                    android:gravity="start|center_vertical"
-                    android:padding="14dp"
-                    android:text="@string/low_full"
-                    android:textColor="@color/text_dark" android:textSize="15sp" />
+                <RadioButton
+                    android:id="@+id/rbLow"
+                    android:layout_width="0dp" android:layout_height="96dp"
+                    android:layout_weight="1" android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_chip_selector"
+                    android:button="@null" android:gravity="center"
+                    android:drawableTop="@drawable/ic_chair"
+                    android:drawableTint="@color/chip_content"
+                    android:drawablePadding="6dp" android:paddingTop="18dp"
+                    android:text="@string/low" android:textSize="14sp"
+                    android:textColor="@color/chip_content" />
 
-                <RadioButton android:id="@+id/rbModerate"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/bg_option_selector"
-                    android:button="@null"
-                    android:drawableStart="@drawable/ic_run"
-                    android:drawableEnd="@drawable/radio_selector"
-                    android:drawablePadding="14dp"
-                    android:gravity="start|center_vertical"
-                    android:padding="14dp"
-                    android:text="@string/moderate_full"
-                    android:textColor="@color/text_dark" android:textSize="15sp" />
+                <RadioButton
+                    android:id="@+id/rbModerate"
+                    android:layout_width="0dp" android:layout_height="96dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp" android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_chip_selector"
+                    android:button="@null" android:gravity="center"
+                    android:drawableTop="@drawable/ic_walk"
+                    android:drawableTint="@color/chip_content"
+                    android:drawablePadding="6dp" android:paddingTop="18dp"
+                    android:text="@string/moderate" android:textSize="14sp"
+                    android:textColor="@color/chip_content" />
 
-                <RadioButton android:id="@+id/rbHigh"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:background="@drawable/bg_option_selector"
-                    android:button="@null"
-                    android:drawableStart="@drawable/ic_run"
-                    android:drawableEnd="@drawable/radio_selector"
-                    android:drawablePadding="14dp"
-                    android:gravity="start|center_vertical"
-                    android:padding="14dp"
-                    android:text="@string/high_full"
-                    android:textColor="@color/text_dark" android:textSize="15sp" />
+                <RadioButton
+                    android:id="@+id/rbHigh"
+                    android:layout_width="0dp" android:layout_height="96dp"
+                    android:layout_weight="1" android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_selector"
+                    android:button="@null" android:gravity="center"
+                    android:drawableTop="@drawable/ic_run_chip"
+                    android:drawableTint="@color/chip_content"
+                    android:drawablePadding="6dp" android:paddingTop="18dp"
+                    android:text="@string/high" android:textSize="14sp"
+                    android:textColor="@color/chip_content" />
             </RadioGroup>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnCalculate"
-                android:layout_width="match_parent" android:layout_height="60dp"
-                android:layout_marginTop="28dp" android:text="@string/calculate"
-                app:cornerRadius="30dp"
-                app:icon="@drawable/ic_calc" app:iconGravity="textStart" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLogout"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent" android:layout_height="60dp"
-                android:layout_marginTop="12dp" android:text="@string/logout"
-                android:textColor="@color/primary"
-                app:backgroundTint="@color/lavender"
-                app:cornerRadius="30dp"
-                app:icon="@drawable/ic_logout" app:iconGravity="textStart"
-                app:iconTint="@color/primary"
-                app:strokeColor="@color/lavender_stroke" />
         </LinearLayout>
     </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCalculate"
+        style="@style/Button.Pill"
+        android:layout_width="match_parent"
+        android:layout_marginTop="12dp"
+        android:text="@string/calculate" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnLogout"
+        style="@style/Button.Text"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:layout_marginTop="4dp"
+        android:text="@string/logout" />
 </LinearLayout>
